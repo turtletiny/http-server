@@ -2,7 +2,16 @@
 
 A multi-threaded HTTP server rewritten in Rust from python (stdlib only), with a Python client for testing. 
 
-The server listens on `127.0.0.1:7878` and uses a fixed-size thread pool (4 workers) to handle connections concurrently.
+2 different implementations of an HTTP server
+
+## Rust version 
+- Implemented a ThreadPool to limit concurrent connections to 4
+- Utilised Mutex
+
+## Python
+- Used sockets library to establish TCP connection
+- Used async multithreading for unlimited concurrent connections
+- Implemented a client that sends HTTP GET messages
 
 
 ## Run the server
@@ -11,17 +20,7 @@ The server listens on `127.0.0.1:7878` and uses a fixed-size thread pool (4 work
 cargo run
 ```
 
-The server shuts down gracefully after handling two requests (`.take(2)` in `src/main.rs`). Remove it to serve forever.
-
-## Test it
-
-With `curl`:
-
-```bash
-curl http://127.0.0.1:7878/
-```
-
-Or with the Python client in a separate terminal:
+## Run the client in a separate terminal
 
 ```bash
 python client.py <HOST> <PORT> <FILENAME> [CLIENTNAME] [DELAY(seconds)]
@@ -29,8 +28,6 @@ python client.py <HOST> <PORT> <FILENAME> [CLIENTNAME] [DELAY(seconds)]
 
 
 ## What I learnt
-
-- Multi-threading / concurrency (thread pools, channels, `Arc<Mutex<_>>`)
-- TCP and HTTP
-- Formatting HTTP messages: GET, 200 OK, 404 Not Found
-- Graceful shutdown via `Drop`
+- Socket programming
+- Concurrency concepts such as async, multithreading, Mutex, ThreadPool, Locks
+- TCP, HTTP methods and error handling
