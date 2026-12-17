@@ -1,6 +1,6 @@
 # HTTP Server
 
-A multi-threaded HTTP server written in Rust (std only, no dependencies), with a Python client for testing. Was originally written in Python, re
+A multi-threaded HTTP server rewritten in Rust from python (stdlib only), with a Python client for testing. 
 
 The server listens on `127.0.0.1:7878` and uses a fixed-size thread pool (4 workers) to handle connections concurrently.
 
@@ -28,7 +28,6 @@ With `curl`:
 
 ```bash
 curl http://127.0.0.1:7878/
-curl http://127.0.0.1:7878/sleep   # in another terminal, to see concurrency
 ```
 
 Or with the Python client in a separate terminal:
@@ -37,11 +36,6 @@ Or with the Python client in a separate terminal:
 python client.py <HOST> <PORT> <FILENAME> [CLIENTNAME] [DELAY(seconds)]
 ```
 
-## Layout
-
-- `src/main.rs` — listener, request parsing, response formatting
-- `src/lib.rs` — `ThreadPool` and `Worker` implementation
-- `client.py`, `http_server.py` — the original Python client and server
 
 ## What I learnt
 
