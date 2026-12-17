@@ -4,15 +4,6 @@ A multi-threaded HTTP server rewritten in Rust from python (stdlib only), with a
 
 The server listens on `127.0.0.1:7878` and uses a fixed-size thread pool (4 workers) to handle connections concurrently.
 
-## Routes
-
-| Request              | Response                                   |
-|----------------------|--------------------------------------------|
-| `GET / HTTP/1.1`     | `200 OK`, serves `hello.html`              |
-| `GET /sleep HTTP/1.1`| `200 OK` after a 5s delay, serves `hello.html` |
-| anything else        | `404 NOT FOUND`, serves `404.html`         |
-
-`hello.html` and `404.html` are read from the working directory, so create them before running the server (a missing file results in an empty body).
 
 ## Run the server
 
