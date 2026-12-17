@@ -1,9 +1,2 @@
 __pycache__/
-*.html
-brief.pdf
-script.md
-
-
-# Added by cargo
-
 /target
